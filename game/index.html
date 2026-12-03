@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDCHAIN RUSH - chain words, beat the clock</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>WORDCHAIN RUSH</h1>
+    <p class="tagline">Chain words by their last letter &mdash; fast hands, long words, big combos.</p>
+  </header>
+
+  <div id="hud">
+    <div class="hud-box" id="hud-timer">
+      <div class="label">TIME LEFT</div>
+      <div class="value" id="hud-time">2:30</div>
+      <div id="hud-timerbar-wrap"><div id="hud-timerbar"></div></div>
+    </div>
+    <div class="hud-box">
+      <div class="label">SCORE</div>
+      <div class="value" id="hud-score">0</div>
+    </div>
+    <div class="hud-box">
+      <div class="label">COMBO</div>
+      <div class="value" id="hud-combo">COMBO x1</div>
+    </div>
+    <div class="hud-box">
+      <div class="label">STRIKES</div>
+      <div class="value" id="hud-strikes">&middot;&middot;&middot;</div>
+    </div>
+  </div>
+
+  <!-- How-to-play screen -->
+  <section class="screen rules" id="screen-howto">
+    <h2>How to play</h2>
+    <ol>
+      <li><b>Type a word</b> (3&ndash;8 letters) and press <b>Enter</b>. It must be a real word from the built-in list.</li>
+      <li>Your next word must <b>start with the LAST letter</b> of the word you just played. APPLE &rarr; ELEPHANT &rarr; TIGER &hellip;</li>
+      <li><b>Longer words score more:</b> 10 points per letter, times your combo multiplier.</li>
+      <li><b>Chain fast!</b> A word within 6 seconds of the last one earns a QUICK BONUS, and every 3 words in a row raises your combo (up to x5).</li>
+      <li><b>3 strikes end the round:</b> a word that breaks the rules, is not in the list, or was already played costs one strike.</li>
+      <li>The round lasts <b>150 seconds</b>. Beat the clock, then earn up to <b>3 stars</b>.</li>
+    </ol>
+    <p class="twist">THE TWIST: the chain itself is the board &mdash; every word you play chooses the letter your next word must start with, so a clever long word can open up the whole list&hellip; or trap you on a dead letter like Q or Z.</p>
+    <p class="controls">Controls: type on your keyboard, press Enter (or click PLAY WORD) to submit. Mouse: click START ROUND, PLAY WORD, and the buttons below. Sound: synthesized live, mute anytime.</p>
+    <button class="big-btn" id="start-btn">START ROUND</button>
+  </section>
+
+  <!-- Playing screen -->
+  <section class="screen hidden" id="screen-play">
+    <p id="next-letter">Type any word to start the chain!</p>
+    <p id="hint-line">Any 3&ndash;8 letter word from the list gets you going.</p>
+    <div id="chain-list"></div>
+    <div id="input-row">
+      <input id="word-input" type="text" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a word&hellip;">
+      <button id="submit-btn">PLAY WORD</button>
+    </div>
+    <div class="feedback idle" id="feedback">Good luck &mdash; chain fast, chain long!</div>
+  </section>
+
+  <!-- End-of-round screen -->
+  <section class="screen hidden" id="screen-end">
+    <h2>ROUND OVER</h2>
+    <p id="end-reason">Time&rsquo;s up &mdash; the round is over!</p>
+    <div class="stars s0" id="end-stars">&#9734;&#9734;&#9734;</div>
+    <div class="score-label">FINAL SCORE</div>
+    <div id="end-score">0</div>
+    <div id="end-stats">
+      <div class="stat"><div class="label">WORDS</div><div class="value" id="end-words">0</div></div>
+      <div class="stat"><div class="label">BEST CHAIN</div><div class="value" id="end-best">0</div></div>
+      <div class="stat"><div class="label">STRIKES</div><div class="value" id="end-strikes">0</div></div>
+    </div>
+    <p id="end-verdict">The chain is waiting &mdash; one more round?</p>
+    <button class="big-btn" id="again-btn">PLAY AGAIN</button>
+  </section>
+
+  <footer>
+    <span class="note">WORDCHAIN RUSH &mdash; an original word game. No network, no installs: just type.</span>
+    <span>
+      <button id="howto-btn">How to play</button>
+      <button id="mute-btn">&#128266; Sound on</button>
+    </span>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
